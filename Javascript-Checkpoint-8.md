@@ -1,5 +1,5 @@
 ### Qué tipo de bucles hay en JS?
-En Javascript los **bucles ** o **loops** se utilizan para realizar acciones repetitivas basadas en una condición. Generalmente, las condiciones devuelven verdadero o falso al ser evaluadas. El bucle seguirá ejecutándose hasta que la condición devuelva `false`.
+En Javascript los **bucles ** o **loops** se utilizan para realizar acciones repetitivas basadas en una condición. Generalmente, las condiciones devuelven verdadero o falso al ser evaluadas. El bucle seguirá ejecutándose hasta que la condición devuelva `false`. Cada tipo de bucle  tiene sus propias ventajas. La elección del bucle adecuado depende de la estructura de datos con la que estés trabajando y del tipo de iteración que necesites realizar.
 
 ## For loop
 ### Descripción
@@ -158,8 +158,59 @@ for (const fruta of frutas) {
     console.log(fruta);
 }
 ```
+## Break y Continue
+### Break
+La declaración `break` se utiliza para salir de un bucle antes de que haya terminado. Cuando se ejecuta break, el control de la ejecución se transfiere a la primera declaración después del bucle.
 
+Ejemplo de break con un bucle **for**:
+```javascript
+for (let i = 0; i < 10; i++) {
+    if (i === 5) {
+        break; // Sale del bucle cuando i es 5
+    }
+    console.log(i); // Imprime los números del 0 al 4
+}
+console.log("Bucle terminado");
+```
 
+Ejemplo de break con un bucle **while**:
+```javascript
+let i = 0;
+while (i < 10) {
+    if (i === 5) {
+        break; // Sale del bucle cuando i es 5
+    }
+    console.log(i); // Imprime los números del 0 al 4
+    i++;
+}
+console.log("Bucle terminado");
+
+```
+### Continue 
+Cuando utilizas `continue` sin una etiqueta, finaliza la iteración actual de los bucles _while_, _do-while_ o _for_ y continúa la ejecución del bucle con la siguiente iteración. A diferencia de la instrucción `break`, `continue `no termina la ejecución del bucle por completo. En un bucle _while_, vuelve a la condición. En un bucle _for_, salta a la expresión de actualización.
+
+Ejemplo con bucle **for**:
+
+```javascript
+for (let i = 0; i < 10; i++) {
+    if (i === 5) {
+        continue; // Salta la iteración cuando i es 5
+    }
+    console.log(i); // Imprime los números del 0 al 9 excepto el 5
+}
+```
+Ejemplo con bucle **while**:
+
+```javascript
+let i = 0;
+while (i < 10) {
+    i++;
+    if (i === 5) {
+        continue; // Salta la iteración cuando i es 5
+    }
+    console.log(i); // Imprime los números del 1 al 10 excepto el 5
+}
+```
 
 ### ¿Cuáles son las diferencias entre const, let y var? 
 

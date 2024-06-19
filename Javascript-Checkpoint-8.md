@@ -1,4 +1,4 @@
-### Qué tipo de bucles hay en JS?
+# Qué tipo de bucles hay en JS?
 En Javascript los **bucles ** o **loops** se utilizan para realizar acciones repetitivas basadas en una condición. Generalmente, las condiciones devuelven verdadero o falso al ser evaluadas. El bucle seguirá ejecutándose hasta que la condición devuelva `false`. Cada tipo de bucle  tiene sus propias ventajas. La elección del bucle adecuado depende de la estructura de datos con la que estés trabajando y del tipo de iteración que necesites realizar.
 
 ## For loop
@@ -212,16 +212,217 @@ while (i < 10) {
 }
 ```
 
-### ¿Cuáles son las diferencias entre const, let y var? 
+# ¿Cuáles son las diferencias entre const, let y var? 
+## Descripción
+En JavaScript, las palabras clave `const`, `let` y `var `se utilizan para declarar variables, cada una tiene diferentes características. Elegir entre ellas depende del contexto y las necesidades específicas del código. En general, se recomienda usar `let` y `const` en lugar de `var` para evitar problemas relacionados con el ámbito y la elevación
 
-### ¿Qué es una función de flecha? 
+![](https://i.ibb.co/NLWpM9G/Captura-de-pantalla-2024-06-04-143411.png)
 
-### ¿Qué es la desestructuración variable? 
+## Var
 
-### ¿Qué hace el operador de extensión JS? 
+Antes de la version ES6 Javascript, `var` era el único tipo de variable disponible
+* Ámbito: El ámbito de `var` es global si se declara fuera de una función, y de función si se declara dentro de una función. No respeta el ámbito de bloque.
+* Re-declaración: Permite re-declarar y re-asignar la variable dentro del mismo ámbito.
+* Hoisting: Las variables declaradas con var se elevan al comienzo de la ejecución del bloque de código. Esto permite hacer referencia a variables que aun no se han declarado
 
-### ¿Qué es la programación orientada a objetos? 
+### Ventajas
 
-### ¿Qué es una promesa JS? 
+* Simplicidad y retrocompatibilidad con versiones antiguas de JavaScript.
 
-### ¿Qué hacen async y await por nosotros? 
+### Desventajas
+
+* Puede causar confusión y errores debido a su comportamiento de elevación y que no respeta ámbito de bloque.
+
+### Ejemplos
+1. Re-declaración:
+La variable x se declara dos veces dentro de la misma función, lo cual esta permitido con `var`.
+La primera vez se le asigna el valor 10, y luego se le asigna 20 después de la segunda declaración.
+```Javascript
+function ejemploVar() {
+    // Re-declaración
+    var x = 10;
+    console.log(x); // 10
+    var x = 20;
+    console.log(x); // 20
+```
+2. Hoisting (Elevación):
+La variable y se utiliza antes de su declaración.
+Debido al hoisting, la declaración de `var` y se eleva al comienzo de la función, pero no su asignación. Por eso console.log(y) imprime undefined.
+
+```Javascript
+function ejemploVar() {
+    // Hoisting
+    console.log(y); // undefined (debido al hoisting)
+    var y = 30;
+    console.log(y); // 30
+```
+
+3. Ámbito:
+La variable z se declara dentro de un bloque if.
+Con `var`, el ámbito es de función, no de bloque, por lo que z es accesible fuera del if.
+
+```Javascript
+function ejemploVar() {
+    // Ámbito
+    if (true) {
+        var z = 40;
+        console.log(z); // 40
+    }
+    console.log(z); // 40 (z es accesible fuera del bloque if)
+}
+```
+4. Ámbito global:
+La variable globalVar se declara en el ámbito global y es accesible tanto dentro de la función pruebaGlobal como fuera de ella.
+
+```Javascript
+
+// Ámbito global
+var globalVar = "global";
+function pruebaGlobal() {
+    console.log(globalVar); // "global"
+}
+pruebaGlobal();
+console.log(globalVar); // "global"
+```
+## Let
+
+* Ámbito: El ámbito de let es de bloque, lo que significa que la variable solo existe dentro del bloque en el que se declara (como dentro de llaves {}).
+* Re-declaración: No permite re-declarar una variable en el mismo ámbito, pero sí permite re-asignar.
+* Hoisting: Las variables declaradas con `let` se elevan, pero no se pueden usar hasta que se alcanza su declaración en el código. A esto se le llama **Temporal Dead Zone**.
+
+### Ventajas:
+
+* Más seguro y predecible debido al ámbito de bloque.
+* Reduce errores por re-declaración accidental de variables.
+
+### Desventajas:
+
+* Puede ser más complejo para quienes están acostumbrados a var.
+
+### Ejemplos
+
+1. Re-asignación:
+La variable x se declara con `let` y se le asigna el valor 10.
+Luego se le reasigna el valor a 20.
+```javascript
+function ejemploLet() {
+    // Re-asignación
+    let x = 10;
+    console.log(x); // 10
+    x = 20;
+    console.log(x); // 20
+
+```
+2.  Hoisting (Elevación):
+La variable y se utiliza antes de su declaración y obtienes un ReferenceError porque `let` tiene un comportamiento de hoisting que introduce una _Temporal Dead Zone_.
+Después de su declaración y asignación, se puede usar normalmente.
+```javascript
+function ejemploLet() {
+// Hoisting
+    console.log(y); // ReferenceError: Cannot access 'y' before initialization
+    let y = 30;
+    console.log(y); // 30
+}
+
+```
+
+3. Ámbito:
+La variable z se declara dentro de un bloque if.
+Con `let`, el ámbito es de bloque, por lo que z no es accesible fuera del if, lo que produce un error si se intenta acceder a z fuera de ese bloque.
+```javascript
+function ejemploLet() {
+ // Ámbito
+    if (true) {
+        let z = 40;
+        console.log(z); // 40
+    }
+    // console.log(z); // ReferenceError: z is not defined (z no es accesible fuera del bloque if)
+}
+
+```
+
+4. Ámbito global:
+La variable globalLet se declara en el ámbito global y es accesible tanto dentro de la función pruebaGlobal como fuera de ella.
+```javascript
+
+// Ámbito global
+let globalLet = "global";
+function pruebaGlobal() {
+    console.log(globalLet); // "global"
+}
+pruebaGlobal();
+console.log(globalLet); // "global"
+
+```
+## Const
+* Ambito: El ámbito de `const` es de bloque, similar a `let`.
+* Re-declaración: No permite re-declarar ni re-asignar la variable en el mismo ámbito. Sin embargo, para los objetos y arrays, el contenido puede cambiar, pero la referencia no.
+* Elevación (hoisting): Similar a `let`, las variables declaradas con `const` se elevan pero no se pueden usar hasta su declaración (Temporal Dead Zone).
+
+### Ventajas
+
+* Garantiza que la variable no será re-asignada, lo que puede mejorar la legibilidad y el mantenimiento del código.
+* Puede evitar errores evitando que reasignemos una variable sin querer.
+
+### Desventajas
+
+* Puede ser restrictivo en situaciones donde se necesita re-asignar variables.
+
+Ejemplo
+
+1. Re-asignación:
+La variable x se declara con `const` y se le asigna el valor 10.
+Intentar reasignar un nuevo valor a x (descomentando x = 20;) produce un error porque const no permite re-asignar la variable después de su inicialización.
+```Javascript
+function ejemploConst() {
+    // Re-asignación
+    const x = 10;
+    console.log(x); // 10
+    // x = 20; // Error: No puedes reasignar una variable const.
+}
+```
+2. Hoisting:
+Igual que con `let` La variable se utiliza antes de su declaración. Obtendrás un ReferenceError porque `const` tiene un comportamiento de hoisting similar a let, que introduce una _Temporal Dead Zone_.
+Después de su declaración y asignación, y se puede usar normalmente.
+```Javascript
+function ejemploConst() {
+// Hoisting
+    console.log(y); // ReferenceError: Cannot access 'y' before initialization
+    const y = 30;
+    console.log(y); // 30
+}
+```
+3. Ámbito:
+La variable z se declara dentro de un bloque if.
+Con `const`, el ámbito es de bloque, por lo que z no es accesible fuera del if, lo que produce un ReferenceError si se intenta acceder a z fuera de ese bloque.
+```javascript
+ // Ámbito
+    if (true) {
+        const z = 40;
+        console.log(z); // 40
+    }
+    // console.log(z); // ReferenceError: z is not defined (z no es accesible fuera del bloque if)
+```
+4. Ámbito global:
+La variable globalConst se declara en el ámbito global y es accesible tanto dentro de la función pruebaGlobal como fuera de ella.
+```Javascript
+// Ámbito global
+const globalConst = "global";
+function pruebaGlobal() {
+    console.log(globalConst); // "global"
+}
+pruebaGlobal();
+console.log(globalConst); // "global"
+
+```
+# ¿Qué es una función de flecha? 
+
+# ¿Qué es la desestructuración variable? 
+
+# ¿Qué hace el operador de extensión JS? 
+
+# ¿Qué es la programación orientada a objetos? 
+
+# ¿Qué es una promesa JS? 
+
+# ¿Qué hacen async y await por nosotros? 

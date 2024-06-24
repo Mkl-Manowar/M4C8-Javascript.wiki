@@ -415,11 +415,316 @@ pruebaGlobal();
 console.log(globalConst); // "global"
 
 ```
-# ¿Qué es una función de flecha? 
+# ¿Qué es una función de flecha?
+## ¿Qué es?
+Las funciones flecha en Javascript son otra forma de definir funciones con una sintaxis más concisa y fácil de leer. Igual que la expresión de función, se trata de una función anónima asociada a una variable.
+## Sintaxis
 
-# ¿Qué es la desestructuración variable? 
+![](https://edteam-media.s3.amazonaws.com/blogs/original/d7917c74-9eb9-495e-bd1f-2f9a2a6a3895.png)
 
-# ¿Qué hace el operador de extensión JS? 
+La sintaxis básica siguiente:
+```
+(param1, param2, ..., paramN) => { // cuerpo de la función }
+```
+Si solo hay un parámetro, se pueden omitir los paréntesis:
+```
+param => { // cuerpo de la función }
+```
+Si el cuerpo de la función solo tiene una expresión, se pueden omitir las llaves y el return:
+```
+(param1, param2, ..., paramN) => expresión
+
+```
+
+## Ejemplos
+1. Función básica
+
+Esta seria la sintaxis de una función suma sencilla:
+```javascript
+function suma(a, b) {
+    return a + b;
+}
+console.log(suma(2, 3)); // 5
+
+```
+En la forma tradicional, se utiliza la palabra clave _function_ seguida del nombre de la función, los parámetros entre paréntesis y el cuerpo de la función entre llaves {}.
+
+Esta seria la misma función con la sintaxis de una función flecha:
+```javascript
+const suma = (a, b) => {
+    return a + b;
+};
+console.log(suma(2, 3)); // 5
+
+```
+Las funciones flecha se definen usando el simbolo `=>` y prescinden de la palabra clave _function_
+
+
+2. Función con una sola expresión
+```javascript
+const multiplicar = (a, b) => a * b;
+console.log(multiplicar(5, 3)); // 15
+
+```
+Si la función flecha solo realiza una única operación o devuelve un valor, se pueden omitir las llaves {} y el return, ya que el retorno es implícito.
+
+3. Función sin parámetros
+```javascript
+const saludar = () => console.log("Hola, mundo!");
+saludar(); // Hola, mundo!
+
+```
+Las funciones flecha sin parámetros definen de manera muy sencilla. Simplemente se usan paréntesis vacíos antes de la flecha `=>`
+
+4. Función con un solo parámetro
+```javascript
+const esPar = num => num % 2 === 0;
+console.log(esPar(4)); // true
+console.log(esPar(7)); // false
+
+```
+Las funciones flecha con un solo parámetro son aún más concisas, ya que los paréntesis alrededor del parámetro se pueden omitir.
+
+# Deconstrucción de variables
+## ¿Què es?
+La deconstrucción de variables en JavaScript, también conocida como **destructuring assignment**, es una característica introducida en ES6 que permite extraer valores de arrays o propiedades de objetos en variables distintas de manera concisa y legible.
+La deconstrucción de variables en JavaScript es una herramienta muy útil que simplifica la extracción de valores de arrays y objetos, haciendo que el código sea más limpio y fácil de entender. Se puede utilizar en una variedad de contextos, desde asignaciones simples hasta parámetros de funciones.
+
+## Operadores Rest y Spread
+En JavaScript, los operadores `rest` y `spread` se utilizan para manejar colecciones de datos como arrays y objetos.
+### Operador Rest
+El operador rest se utiliza en las funciones para agrupar múltiples argumentos en un solo array. También se puede usar en la desestructuración de arrays y objetos para capturar el resto de los elementos o propiedades. Mas abajo veremos un ejemplo de uso de `...rest` en desestructuración de variables
+
+### Operador Spread
+El operador spread se utiliza para expandir elementos de un array u objeto en lugares donde se esperan múltiples elementos, como en llamadas a funciones, arrays o incluso objetos.
+
+## Ejemplos de deconstrucción de variables
+### Deconstrucción de Arrays
+Con la deconstrucción de arrays, puedes asignar elementos de un array a variables individuales fácilmente.
+
+Ejemplo:
+```javascript
+const numeros = [1, 2, 3];
+const [a, b, c] = numeros;
+console.log(a); // 1
+console.log(b); // 2
+console.log(c); // 3
+
+```
+Asigna los valores del array numeros a las variables a, b y c.
+
+Ignorar elementos:
+
+```javascript
+const numeros = [1, 2, 3, 4];
+const [a, , c] = numeros;
+console.log(a); // 1
+console.log(c); // 3
+```
+Asigna el primer y tercer elemento del array numeros a a y c, ignorando el segundo elemento.
+
+Operador rest:
+
+```javascript
+const numeros = [1, 2, 3, 4, 5];
+const [a, b, ...resto] = numeros;
+console.log(a); // 1
+console.log(b); // 2
+console.log(resto); // [3, 4, 5]
+
+```
+Asigna los primeros dos elementos a a y b, y el resto de los elementos a resto como un nuevo array.
+
+## Deconstrucción de Objetos
+Con la deconstrucción de objetos, puedes asignar propiedades de un objeto a variables con nombres específicos.
+
+Ejemplo básico:
+
+```javascript
+const persona = { nombre: 'Juan', edad: 30 };
+const { nombre, edad } = persona;
+console.log(nombre); // Juan
+console.log(edad); // 30
+
+```
+Extrae las propiedades nombre y edad del objeto persona en variables con los mismos nombres.
+
+Asignar a variables con nombres diferentes:
+
+```javascript
+const persona = { nombre: 'Mikel', edad: 30 };
+const { nombre: n, edad: e } = persona;
+console.log(n); // Mikel
+console.log(e); // 30
+
+```
+Asigna las propiedades nombre y edad del objeto persona a variables n y e.
+
+Valores por defecto:
+```javascript
+const persona = { nombre: 'Mikel' };
+const { nombre, edad = 25 } = persona;
+console.log(nombre); // Juan
+console.log(edad); // 25
+
+```
+Asigna nombre del objeto persona y establece edad en 25 si no existe en el objeto.
+
+Anidación de objetos:
+```javascript
+const persona = { nombre: 'Mikel', direccion: { ciudad: 'Bilbao', pais: 'España' } };
+const { nombre, direccion: { ciudad, pais } } = persona;
+console.log(nombre); // Mikel
+console.log(ciudad); // Bilbao
+console.log(pais); // España
+
+```
+Extrae nombre, ciudad y país del objeto persona y su propiedad anidada dirección.
+
+Operador rest en objetos:
+
+```javascript
+const persona = { nombre: 'Mikel', edad: 30, profesion: 'Ingeniero' };
+const { nombre, ...otrosDatos } = persona;
+console.log(nombre); // Mikel
+console.log(otrosDatos); // { edad: 30, profesion: 'Ingeniero' }
+
+```
+Asigna nombre y agrupa las demás propiedades del objeto persona en otrosDatos.
+
+## Deconstrucción en Funciones
+La deconstrucción también es útil en parámetros de funciones para extraer valores directamente al recibir argumentos.
+
+Arrays en funciones:
+```javascript
+function suma([a, b]) {
+    return a + b;
+}
+console.log(suma([1, 2])); // 3
+
+```
+Desestructura un array de dos elementos como parámetros a y b dentro de la función.
+
+Objetos en funciones:
+```javascript
+function saludar({ nombre, edad }) {
+    console.log(`Hola, me llamo ${nombre} y tengo ${edad} años.`);
+}
+const persona = { nombre: 'Mikel', edad: 30 };
+saludar(persona); // Hola, me llamo Mikel y tengo 30 años.
+
+```
+Desestructura un objeto para extraer nombre y edad como parámetros de la función.
+
+
+# Operador de extensión
+## ¿Qué es?
+El operador de extensión (spread operator) en JavaScript, representado por `...`, es una característica que Permite expandir elementos de iterables (como arrays o strings) en lugares donde se esperan cero o más argumentos (en llamadas a funciones) o elementos (en arrays literales) o pares clave-valor (en objetos literales). En JavaScript es una herramienta versátil que simplifica muchas operaciones comunes con arrays, objetos y funciones. Permite copiar y combinar arrays y objetos de manera limpia y concisa, pasar argumentos a funciones de manera más flexible, y trabajar con strings como si fueran arrays. Su uso puede hacer el código más legible y reducir la necesidad de métodos más complejos o manuales para manipular datos.
+
+## Sintaxis
+El operador de extensión se representa con tres puntos `...` antes del objeto a expandir. Su sintaxis y uso varían dependiendo del contexto en el que se aplique
+
+### 1. En Arrays:
+```javascript
+const nuevoArray = [...arrayExistente];
+const combinado = [...array1, ...array2];
+const extendido = [elemento1, ...arrayExistente, elemento2];
+
+```
+### 2. En Objetos:
+```javascript
+const nuevoObjeto = { ...objetoExistente };
+const combinado = { ...obj1, ...obj2 };
+const extendido = { ...objetoExistente, nuevaPropiedad: valor };
+
+```
+### 3. En Funciones:
+```javascript
+funcion(...arrayComoArgumentos);
+
+```
+### 4. En strings:
+```javascript
+const caracteres = [...string];
+
+```
+## Ejemplos del operador de extensión
+
+### 1. En Arrays
+El operador de extensión se puede usar para copiar y combinar arrays.
+
+```javascript
+const arrayOriginal = [1, 2, 3];
+const arrayCopiado = [...arrayOriginal];
+console.log(arrayCopiado); // [1, 2, 3]
+
+```
+
+```javascript
+const array1 = [1, 2, 3];
+const array2 = [4, 5, 6];
+const arrayCombinado = [...array1, ...array2];
+console.log(arrayCombinado); // [1, 2, 3, 4, 5, 6]
+
+```
+Añadir elementos a un array:
+```javascript
+const arrayBase = [1, 2, 3];
+const arrayExtendido = [0, ...arrayBase, 4];
+console.log(arrayExtendido); // [0, 1, 2, 3, 4]
+
+```
+### 2. En Objetos
+El operador de extensión se puede usar para copiar y combinar objetos.
+
+```javascript
+const objOriginal = { a: 1, b: 2 };
+const objCopiado = { ...objOriginal };
+console.log(objCopiado); // { a: 1, b: 2 }
+
+```
+
+```javascript
+const obj1 = { a: 1, b: 2 };
+const obj2 = { c: 3, d: 4 };
+const objCombinado = { ...obj1, ...obj2 };
+console.log(objCombinado); // { a: 1, b: 2, c: 3, d: 4 }
+
+```
+Tambien se puede usar para añadir o extender las propiedades de un objeto
+
+```javascript
+const objBase = { a: 1, b: 2 };
+const objExtendido = { ...objBase, b: 3, c: 4 };
+console.log(objExtendido); // { a: 1, b: 3, c: 4 }
+
+```
+### 3. En Llamadas a Funciones
+El operador de extensión se puede usar para pasar elementos de un array como argumentos separados a una función.
+
+```javascript
+function sumar(a, b, c) {
+    return a + b + c;
+}
+const numeros = [1, 2, 3];
+console.log(sumar(...numeros)); // 6
+
+```
+Usando Math para que nos devuelva el número mas alto:
+
+```javascript
+const numeros = [1, 2, 3, 4, 5];
+console.log(Math.max(...numeros)); // 5
+
+```
+### 4. En Strings
+El operador de extensión se puede usar para convertir un string en una lista de caracteres individuales.
+
+```javascript
+const string = "hola";
+const caracteres = [...string];
+console.log(caracteres); // ['h', 'o', 'l', 'a']
+```
 
 # ¿Qué es la programación orientada a objetos? 
 

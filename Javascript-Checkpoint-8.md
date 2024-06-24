@@ -726,8 +726,186 @@ const caracteres = [...string];
 console.log(caracteres); // ['h', 'o', 'l', 'a']
 ```
 
-# ¿Qué es la programación orientada a objetos? 
+# La programación orientada a objetos
 
-# ¿Qué es una promesa JS? 
+En el mundo de la programación, la POO es un paradigma que ha ganado una gran popularidad en los últimos años debido a su capacidad para crear aplicaciones más robustas, flexibles y fáciles de mantener. Esta metodología de desarrollo se basa en la idea de que los programas se pueden organizar como una colección de objetos interconectados, cada uno con su propio conjunto de datos y funcionalidades.
+
+La Programación Orientada a Objetos (POO) es un paradigma de programación, es decir, un modelo o un estilo de programación que nos da unas guías sobre cómo trabajar con él. Se basa en el concepto de clases y objetos. Este tipo de programación se utiliza para estructurar un programa de software en piezas simples y reutilizables de planos de código (clases) para crear instancias individuales de objetos.
+
+Con el paradigma de Programación Orientado a Objetos lo que buscamos es dejar de centrarnos en la lógica pura de los programas, para empezar a pensar en objetos, lo que constituye la base de este paradigma. Esto nos ayuda muchísimo en sistemas grandes, ya que en vez de pensar en funciones, pensamos en las relaciones o interacciones de los diferentes componentes del sistema.
+
+Un programador diseña un programa de software organizando piezas de información y comportamientos relacionados en una plantilla llamada clase. Luego, se crean objetos individuales a partir de la plantilla de clase. Todo el programa de software se ejecuta haciendo que varios objetos interactúen entre sí para crear un programa más grande.
+
+## Claves de la Programación orientada a objetos
+
+La POO se inspira en la forma en que percibimos y entendemos el mundo que nos rodea. Imagina que estás construyendo un sistema de gestión de una biblioteca. En lugar de pensar en términos de algoritmos y estructuras de datos, la POO te invita a considerar las entidades que existen en el contexto de la biblioteca, como libros, bibliotecarios y usuarios.
+
+En este enfoque, cada una de estas entidades se convierte en un objeto, con propiedades (datos) y comportamientos (funcionalidades). Por ejemplo, un objeto «Libro» puede tener atributos como el título, el autor y el año de publicación, así como métodos para obtener información sobre el libro, prestarlo o devolverlo a la biblioteca.
+
+La clave de la POO radica en la interacción entre estos objetos. Pueden comunicarse entre sí enviándose mensajes y colaborando para lograr un objetivo común. Por ejemplo, un objeto «Usuario» podría enviar un mensaje al objeto «Libro» para solicitar su préstamo, y este último respondería actualizando su estado interno.
+
+## Clases, objetos e instancias
+
+Cómo se crean los programas orientados a objetos? Resumiendo mucho, consistiría en hacer clases y crear objetos a partir de estas clases. Las clases forman el modelo a partir del que se estructuran los datos y los comportamientos.
+
+El primer y más importante concepto de la POO es la distinción entre clase y objeto.
+
+n ejemplo sencillo de un objeto, como decíamos antes, podría ser un animal. Un animal tiene una edad, por lo que creamos un nuevo atributo de ‘edad’ y, además, puede envejecer, por lo que definimos un nuevo método. Datos y lógica. Esto es lo que se define en muchos programas como la definición de una clase, que es la definición global y genérica de muchos objetos.
+
+Una clase es una plantilla. Define de manera genérica cómo van a ser los objetos de un determinado tipo. Por ejemplo, una clase para representar a animales puede llamarse ‘animal’ y tener una serie de atributos, como ‘nombre’ o ‘edad’ (que normalmente son propiedades), y una serie con los comportamientos que estos pueden tener, como caminar o comer, y que a su vez se implementan como métodos de la clase (funciones).
+
+Un ejemplo sencillo de un objeto, como decíamos antes, podría ser un animal. Un animal tiene una edad, por lo que creamos un nuevo atributo de ‘edad’ y, además, puede envejecer, por lo que definimos un nuevo método. Datos y lógica. Esto es lo que se define en muchos programas como la definición de una clase, que es la definición global y genérica de muchos objetos.
+
+Con la clase se pueden crear instancias de un objeto, cada uno de ellos con sus atributos definidos de forma independiente. Con esto podríamos crear un gato llamado Paco, con 3 años de edad, y otro animal, este tipo perro y llamado Pancho, con una de edad de 4 años. Los dos están definidos por la clase animal, pero son dos instancias distintas. Por lo tanto, llamar a sus métodos puede tener resultados diferentes. Los dos comparten la lógica, pero cada uno tiene su estado de forma independiente.
+
+![](https://profile.es/wp-content/media/POO.jpg)
+
+## 4 Principios de la Programación Orientada a Objetos 
+### La encapsulación
+La encapsulación contiene toda la información importante de un objeto dentro del mismo y solo expone la información seleccionada al mundo exterior. 
+Esta propiedad permite asegurar que la información de un objeto esté oculta para el mundo exterior, agrupando en una Clase las características o atributos que cuentan con un acceso privado, y los comportamientos o métodos que presentan un acceso público.
+
+La encapsulación de cada objeto es responsable de su propia información y de su propio estado. La única forma en la que este se puede modificar es mediante los propios métodos del objeto. Por lo tanto, los atributos internos de un objeto deberían ser inaccesibles desde fuera, pudiéndose modificar sólo llamando a las funciones correspondientes. Con esto conseguimos mantener el estado a salvo de usos indebidos o que puedan resultar inesperados. 
+
+Usamos de ejemplo un coche para explicar la encapsulación. El coche comparte información pública a través de las luces de freno o intermitentes para indicar los giros (interfaz pública). Por el contrario, tenemos la interfaz interna, que sería el mecanismo propulsor del coche, que está oculto bajo el capó. Cuando se conduce un automóvil es necesario indicar a otros conductores tus movimientos, pero no exponer datos privados sobre el tipo de carburante o la temperatura del motor, ya que son muchos datos, lo que confundiría al resto de conductores.
+
+### La abstracción
+La abstracción es cuando el usuario interactúa solo con los atributos y métodos seleccionados de un objeto, utilizando herramientas simplificadas de alto nivel para acceder a un objeto complejo.
+
+En la programación orientada a objetos, los programas suelen ser muy grandes y los objetos se comunican mucho entre sí. El concepto de abstracción facilita el mantenimiento de un código de gran tamaño, donde a lo largo del tiempo pueden surgir diferentes cambios.
+
+Así, la abstracción se basa en usar cosas simples para representar la complejidad. Los objetos y las clases representan código subyacente, ocultando los detalles complejos al usuario. Por consiguiente, supone una extensión de la encapsulación. Siguiendo con el ejemplo del coche, no es necesario que conozcas todos los detalles de cómo funciona el motor para poder conducirlo.
+
+### La herencia
+La herencia define relaciones jerárquicas entre clases, de forma que atributos y métodos comunes puedan ser reutilizados. Las clases principales extienden atributos y comportamientos a las clases secundarias. A través de la definición en una clase de los atributos y comportamientos básicos, se pueden crear clases secundarias, ampliando así la funcionalidad de la clase principal y agregando atributos y comportamientos adicionales.
+
+Volviendo al ejemplo de los animales, se puede usar una sola clase de animal y agregar un atributo de tipo de animal que especifique el tipo de animal. Los diferentes tipos de animales necesitarán diferentes métodos, por ejemplo, las aves deben poder poner huevos y los peces, nadan. Incluso cuando los animales tienen un método en común, como moverse, la implementación necesitaría muchas declaraciones «si» para garantizar el comportamiento de movimiento correcto. Por ejemplo, las ranas saltan, mientras que las serpientes se deslizan. El principio de herencia nos permite solucionar este problema.
+
+### El polimorfismo
+El polimorfismo consiste en diseñar objetos para compartir comportamientos, lo que nos permite procesar objetos de diferentes maneras. Es la capacidad de presentar la misma interfaz para diferentes formas subyacentes o tipos de datos. Al utilizar la herencia, los objetos pueden anular los comportamientos principales compartidos, con comportamientos secundarios específicos. El polimorfismo permite que el mismo método ejecute diferentes comportamientos de dos formas: anulación de método y sobrecarga de método.
+
+![](https://i0.wp.com/assemblerinstitute.com/wp-content/uploads/2023/01/2A0F0672-229A-49E3-8F13-8B8F12FE4106.jpg?resize=1024%2C768&ssl=1)
+
+## Beneficios de la POO
+* **Modularidad:** Las clases permiten organizar el código en módulos independientes.
+* **Reutilización de código:** La herencia y los métodos reutilizables permiten aprovechar el código existente.
+* **Mantenibilidad:** El encapsulamiento facilita el mantenimiento y la evolución del software.
+* **Escalabilidad:** La POO facilita la creación de aplicaciones grandes y complejas mediante la organización en objetos y clases.
+
+## Ejemplo en JavaScript
+JavaScript, aunque no es puramente orientado a objetos como otros lenguajes (por ejemplo, Java o C++), admite la programación orientada a objetos mediante el uso de clases y prototipos.
+
+Definiendo una Clase y Creando Objetos:
+
+```javascript
+// Definición de la clase Persona
+class Persona {
+    constructor(nombre, edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    // Método de la clase
+    saludar() {
+        console.log(`Hola, soy ${this.nombre} y tengo ${this.edad} años.`);
+    }
+}
+
+// Crear un objeto (instancia) de la clase Persona
+const persona1 = new Persona("Juan", 30);
+persona1.saludar(); // Hola, soy Juan y tengo 30 años.
+
+const persona2 = new Persona("María", 25);
+persona2.saludar(); // Hola, soy María y tengo 25 años.
+
+```
+Herencia:
+
+```javascript
+// Definición de la clase Estudiante que hereda de Persona
+class Estudiante extends Persona {
+    constructor(nombre, edad, grado) {
+        super(nombre, edad); // Llamada al constructor de la superclase
+        this.grado = grado;
+    }
+
+    // Método sobrescrito
+    saludar() {
+        console.log(`Hola, soy ${this.nombre}, tengo ${this.edad} años y estoy en el grado ${this.grado}.`);
+    }
+}
+
+const estudiante1 = new Estudiante("Ana", 22, "tercer año");
+estudiante1.saludar(); // Hola, soy Ana, tengo 22 años y estoy en el grado tercer año.
+
+```
+# Promesas en Javascript
+
+Las promesas en JavaScript son una forma de manejar operaciones asíncronas. Una promesa representa un valor que puede estar disponible ahora, en el futuro o nunca. Las promesas tienen tres estados:
+
+1. **Pendiente (Pending):** Estado inicial, no cumplida ni rechazada.
+1. **Cumplida (Fulfilled):** La operación asíncrona se completó con éxito y la promesa tiene un valor resultante.
+1. **Rechazada (Rejected):** La operación asíncrona falló y la promesa tiene un motivo del fallo.
+
+![](https://i.ibb.co/d5X2kN5/promises.png)
+
+## Creación de una Promesa
+
+Para crear una promesa, se usa el constructor `Promise`, que toma una función ejecutora con dos parámetros: `resolve` y `reject`. Esta función ejecutora se ejecuta inmediatamente y se utiliza para decidir el resultado de la promesa.
+
+```javascript
+const miPromesa = new Promise((resolve, reject) => {
+    // Operación asíncrona, por ejemplo, una llamada a una API
+    let exito = true; // Simula el resultado de la operación
+
+    if (exito) {
+        resolve("Operación exitosa!");
+    } else {
+        reject("Ocurrió un error.");
+    }
+});
+
+```
+
+### Consumo de una Promesa
+Para consumir una promesa, se usan los métodos `then` y `catch`. El método then se ejecuta cuando la promesa se cumple y el método catch se ejecuta cuando la promesa se rechaza.
+
+```javascript
+miPromesa
+    .then((resultado) => {
+        console.log(resultado); // Operación exitosa!
+    })
+    .catch((error) => {
+        console.log(error); // Ocurrió un error.
+    });
+
+```
+Ejemplo Completo con una Operación Asíncrona (setTimeout)
+
+```javascript
+const miPromesa = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        let exito = true; // Simula el resultado de una operación asíncrona
+
+        if (exito) {
+            resolve("Operación completada después de 2 segundos");
+        } else {
+            reject("Ocurrió un error después de 2 segundos");
+        }
+    }, 2000);
+});
+
+miPromesa
+    .then((resultado) => {
+        console.log(resultado); // Operación completada después de 2 segundos
+    })
+    .catch((error) => {
+        console.log(error); // Ocurrió un error después de 2 segundos
+    });
+
+```
+
+### Encadenamiento de Promesas
+Las promesas se pueden encadenar para manejar múltiples operaciones asíncronas en secuencia. Cada then devuelve una nueva promesa, lo que permite encadenar más operaciones.
 
 # ¿Qué hacen async y await por nosotros? 

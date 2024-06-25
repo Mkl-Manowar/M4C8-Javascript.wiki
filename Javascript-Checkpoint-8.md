@@ -906,6 +906,140 @@ miPromesa
 ```
 
 ### Encadenamiento de Promesas
-Las promesas se pueden encadenar para manejar múltiples operaciones asíncronas en secuencia. Cada then devuelve una nueva promesa, lo que permite encadenar más operaciones.
+Las promesas se pueden encadenar para manejar múltiples operaciones asíncronas en secuencia. Cada `then` devuelve una nueva promesa, lo que permite encadenar más operaciones.
 
-# ¿Qué hacen async y await por nosotros? 
+```javascript
+const miPromesa = new Promise((resolve, reject) => {
+    resolve(10);
+});
+
+miPromesa
+    .then((valor) => {
+        console.log(valor); // 10
+        return valor * 2;
+    })
+    .then((nuevoValor) => {
+        console.log(nuevoValor); // 20
+        return nuevoValor * 3;
+    })
+    .then((ultimoValor) => {
+        console.log(ultimoValor); // 60
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+
+```
+## Métodos de Promesas
+
+### Promise.all
+`Promise.all` se utiliza para ejecutar múltiples promesas en paralelo y esperar a que todas se resuelvan.
+
+```javascript
+const promesa1 = Promise.resolve(5);
+const promesa2 = new Promise((resolve) => setTimeout(resolve, 100, 'foo'));
+const promesa3 = 42;
+
+Promise.all([promesa1, promesa2, promesa3]).then((valores) => {
+    console.log(valores); // [5, 'foo', 42]
+});
+
+```
+
+### Promise.race
+`Promise.race` devuelve una promesa que se resuelve o rechaza tan pronto como una de las promesas del iterable se resuelve o rechaza.
+
+```javascript
+const promesa1 = new Promise((resolve) => setTimeout(resolve, 500, 'one'));
+const promesa2 = new Promise((resolve) => setTimeout(resolve, 100, 'two'));
+
+Promise.race([promesa1, promesa2]).then((valor) => {
+    console.log(valor); // two (promesa2 se resuelve primero)
+});
+
+```
+
+### Promise.allSettled
+`Promise.allSettled` espera a que todas las promesas dadas se cumplan o se rechacen, y devuelve una promesa que se resuelve con una matriz de objetos que describen el resultado de cada promesa.
+
+```javascript
+const promesa1 = Promise.resolve(5);
+const promesa2 = new Promise((resolve, reject) => setTimeout(reject, 100, 'error'));
+
+Promise.allSettled([promesa1, promesa2]).then((resultados) => {
+    resultados.forEach((resultado) => console.log(resultado.status));
+    // fulfilled
+    // rejected
+});
+
+```
+![](https://blog.risingstack.com/wp-content/uploads/2021/06/async-await-nodejs-1024x486.png)
+
+# Async y Await
+## ¿Que son?
+`async` y `await` son palabras clave en JavaScript que facilitan el trabajo con operaciones asincrónicas, evitando la necesidad de encadenar múltiples promesas con `.then()` y `.catch()`.
+
+## Async
+La palabra clave `async` se usa para declarar una función asíncrona. Una función marcada con `async` devuelve una promesa, y dentro de esta función puedes usar `await` para esperar a que una promesa se resuelva.
+
+Las funciones `async`: Declaran que la función es asíncrona y, por lo tanto, devuelve una promesa automáticamente. Si la función retorna un valor, JavaScript lo envolverá en una promesa resuelta; si arroja un error, la promesa será rechazada.
+
+## Await
+La palabra clave `await` se usa dentro de una función asíncrona para pausar la ejecución de la función hasta que la promesa proporcionada se resuelva o rechace. `await` solo puede usarse dentro de funciones marcadas con `async`.
+
+`await` Pausa la ejecución de la función asíncrona y espera la resolución de la promesa. Una vez que la promesa se resuelve, `await` devuelve el valor de la promesa resuelta. Si la promesa es rechazada, `await` arroja el valor del rechazo.
+
+## Beneficios de Async y Await
+
+* Legibilidad: El código asíncrono escrito con async y await se parece más al código sincrónico, lo que mejora su legibilidad y mantenimiento.
+* Manejo de Errores: Se puede usar try y catch para manejar errores de manera más clara y estructurada.
+* Evitación de Callback Hell: El uso de async y await ayuda a evitar la anidación excesiva de callbacks, haciendo el flujo de control más simple y limpio.
+
+
+### Ejemplos
+
+Uso básico de `async` y `await`
+
+Este ejemplo muestra cómo usar `await` para pausar la ejecución de una función asíncrona hasta que una promesa se resuelva, simulando una operación que toma tiempo en completarse.
+
+```javascript
+// Simula una operación asíncrona que toma 2 segundos en completarse
+function esperar(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function ejemploAsyncAwait() {
+    console.log("Esperando 2 segundos...");
+    await esperar(2000); // Pausa la ejecución durante 2 segundos
+    console.log("¡Listo!");
+}
+
+ejemploAsyncAwait();
+
+```
+
+Aquí podemos ver como manejar múltiples operaciones asíncronas en paralelo y esperar a que todas se completen antes de proceder, lo que es útil cuando se necesitan varios recursos simultáneamente.
+
+```javascript
+async function operacionesMultiples() {
+    try {
+        const [respuesta1, respuesta2] = await Promise.all([
+            fetch('https://jsonplaceholder.typicode.com/posts/1'),
+            fetch('https://jsonplaceholder.typicode.com/posts/2')
+        ]);
+
+        const datos1 = await respuesta1.json();
+        const datos2 = await respuesta2.json();
+
+        console.log("Datos 1:", datos1);
+        console.log("Datos 2:", datos2);
+    } catch (error) {
+        console.error("Error en las operaciones múltiples:", error);
+    }
+}
+
+operacionesMultiples();
+
+```
+
+
